@@ -26,7 +26,7 @@ from typing import Any
 import streamlit as st
 
 from ui.components import render_dataset_switcher
-from ui.glass_theme import inject_glass_theme
+from ui.editorial_theme import inject_editorial_theme
 from ui.sidebar import render_sidebar
 from ui.state import AppContext, hitung_cache, init_session_state
 from utils.history_store import init_db
@@ -50,7 +50,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-inject_glass_theme()
+inject_editorial_theme()
 init_db()
 init_session_state()
 

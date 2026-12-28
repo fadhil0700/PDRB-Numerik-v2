@@ -1,131 +1,133 @@
-# Dual light/dark executive dashboard theme for Kalkulator & Analisis PDRB
-# Obsidian-Emerald dark & Frosted-Mint light glassmorphism palette, Plus Jakarta Sans & JetBrains Mono fonts.
+# Swiss Archival Editorial Monograph theme for Kalkulator & Analisis PDRB
+# Dual Light (Warm Archival Linen + Carbon Ink + Signal Vermilion)
+# & Dark (Editorial Carbon Obsidian + Warm Cream + Luminous Vermilion)
+# Typography: Newsreader (Editorial Display Serif) + Inter Tight (Swiss Grotesk) + IBM Plex Mono (Tabular Indices)
 
 [server]
 address = "0.0.0.0"
 port = 8501
 
 [theme]
-font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-headingFont = "'Outfit':https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap"
-codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+font = "'Inter Tight':https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap"
+headingFont = "'Newsreader':https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
 baseFontSize = 14
 baseFontWeight = 400
-codeFontSize = "13px"
-headingFontSizes = ["30px", "21px", "17px", "15px", "14px", "12px"]
-headingFontWeights = [700, 650, 600, 600, 500, 500]
-metricValueFontSize = "1.52rem"
-metricValueFontWeight = 700
-baseRadius = "0.75rem"
-buttonRadius = "0.6rem"
+codeFontSize = "12.5px"
+headingFontSizes = ["36px", "23px", "18px", "16px", "15px", "13px"]
+headingFontWeights = [500, 500, 600, 600, 600, 500]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 500
+baseRadius = "0.2rem"
+buttonRadius = "0.2rem"
 showWidgetBorder = true
 showSidebarBorder = true
 linkUnderline = false
-paddingTop = "2rem"
+paddingTop = "4.25rem"
 paddingBottom = "3rem"
 
 [theme.sidebar]
-paddingTop = "0.85rem"
+paddingTop = "0.9rem"
 paddingBottom = "1.5rem"
 
 [theme.light]
-primaryColor = "#059669"
-backgroundColor = "#f4f7fb"
-secondaryBackgroundColor = "#ffffff"
-codeBackgroundColor = "#eef2f7"
-textColor = "#0f172a"
-linkColor = "#059669"
-borderColor = "#e2e8f0"
-codeTextColor = "#0f3d3e"
-greenColor = "#047857"
+primaryColor = "#C83E1D"
+backgroundColor = "#EFECE4"
+secondaryBackgroundColor = "#FAF8F3"
+codeBackgroundColor = "#E6E1D6"
+textColor = "#141311"
+linkColor = "#C83E1D"
+borderColor = "#C9C2B4"
+codeTextColor = "#141311"
+greenColor = "#1F6B48"
 blueColor = "#1D4ED8"
 yellowColor = "#B45309"
-orangeColor = "#C2410C"
-redColor = "#BE123C"
+orangeColor = "#B45309"
+redColor = "#B91C1C"
 violetColor = "#6D28D9"
-grayColor = "#475569"
+grayColor = "#5A554C"
 chartCategoricalColors = [
-    "#0F766E",
-    "#2563EB",
-    "#D97706",
-    "#7C3AED",
-    "#E11D48",
-    "#0284C7",
-    "#16A34A",
-    "#64748B",
+    "#C83E1D",
+    "#1E3A5F",
+    "#B47B1B",
+    "#2D6A4F",
+    "#6B4C7A",
+    "#4A5568",
+    "#8C857B",
+    "#141311",
 ]
 chartSequentialColors = [
-    "#F0FDFA",
-    "#CCFBF1",
-    "#99F6E4",
-    "#5EEAD4",
-    "#2DD4BF",
-    "#14B8A6",
-    "#0D9488",
-    "#0F766E",
-    "#115E59",
-    "#134E4A",
+    "#FBF3EE",
+    "#F5DFD3",
+    "#ECC0AA",
+    "#E09A7B",
+    "#D46E49",
+    "#C83E1D",
+    "#A83216",
+    "#872711",
+    "#661D0C",
+    "#471408",
 ]
-dataframeBorderColor = "#c8dbe6"
-dataframeHeaderBackgroundColor = "#e3eff5"
-dataframeHeaderTextColor = "#0F172A"
+dataframeBorderColor = "#CFC8BA"
+dataframeHeaderBackgroundColor = "#E5E0D4"
+dataframeHeaderTextColor = "#141311"
 
 [theme.dark]
-primaryColor = "#10b981"
-backgroundColor = "#0b0f19"
-secondaryBackgroundColor = "#111827"
-codeBackgroundColor = "#161f30"
-textColor = "#f8fafc"
-linkColor = "#34d399"
-borderColor = "#1f2937"
-codeTextColor = "#d1fae5"
-greenColor = "#34D399"
-blueColor = "#60A5FA"
-yellowColor = "#FBBF24"
-orangeColor = "#FB923C"
-redColor = "#FB7185"
-violetColor = "#A78BFA"
-grayColor = "#94A3B8"
+primaryColor = "#E85A34"
+backgroundColor = "#141311"
+secondaryBackgroundColor = "#1D1C19"
+codeBackgroundColor = "#252420"
+textColor = "#F2EFE7"
+linkColor = "#F07654"
+borderColor = "#33312B"
+codeTextColor = "#F2EFE7"
+greenColor = "#52B788"
+blueColor = "#6E9EF5"
+yellowColor = "#E5B24C"
+orangeColor = "#E5B24C"
+redColor = "#F87171"
+violetColor = "#C084FC"
+grayColor = "#A6A095"
 chartCategoricalColors = [
-    "#2DD4BF",
-    "#60A5FA",
-    "#FBBF24",
-    "#A78BFA",
-    "#FB7185",
-    "#38BDF8",
-    "#4ADE80",
-    "#94A3B8",
+    "#E85A34",
+    "#6E9EF5",
+    "#E5B24C",
+    "#52B788",
+    "#C084FC",
+    "#A8A29E",
+    "#78716C",
+    "#F2EFE7",
 ]
 chartSequentialColors = [
-    "#134E4A",
-    "#115E59",
-    "#0F766E",
-    "#0D9488",
-    "#14B8A6",
-    "#2DD4BF",
-    "#5EEAD4",
-    "#99F6E4",
-    "#CCFBF1",
-    "#F0FDFA",
+    "#3B180E",
+    "#592214",
+    "#782C18",
+    "#99381E",
+    "#BA4524",
+    "#D9512C",
+    "#E85A34",
+    "#F07B5B",
+    "#F6A38C",
+    "#FBD0C4",
 ]
-dataframeBorderColor = "#243b55"
-dataframeHeaderBackgroundColor = "#14263c"
-dataframeHeaderTextColor = "#E2F0EE"
+dataframeBorderColor = "#312F29"
+dataframeHeaderBackgroundColor = "#24221E"
+dataframeHeaderTextColor = "#F2EFE7"
 
 [theme.light.sidebar]
-backgroundColor = "#e7f2f8"
-secondaryBackgroundColor = "#dcebf4"
-codeBackgroundColor = "#dcebf4"
-textColor = "#0F172A"
-borderColor = "#c8dbe6"
-primaryColor = "#0F766E"
-linkColor = "#0F766E"
+backgroundColor = "#E6E1D6"
+secondaryBackgroundColor = "#FAF8F3"
+codeBackgroundColor = "#DDD7C9"
+textColor = "#141311"
+borderColor = "#C5BEB0"
+primaryColor = "#C83E1D"
+linkColor = "#C83E1D"
 
 [theme.dark.sidebar]
-backgroundColor = "#0B1216"
-secondaryBackgroundColor = "#142127"
-codeBackgroundColor = "#142127"
-textColor = "#EDF4F4"
-borderColor = "#1F3138"
-primaryColor = "#14B8A6"
-linkColor = "#5EEAD4"
+backgroundColor = "#181714"
+secondaryBackgroundColor = "#22201C"
+codeBackgroundColor = "#24221E"
+textColor = "#F2EFE7"
+borderColor = "#2E2C27"
+primaryColor = "#E85A34"
+linkColor = "#F07654"

@@ -1,4 +1,4 @@
-"""Sidebar navigasi utama aplikasi PDRB."""
+"""Sidebar navigasi utama aplikasi PDRB bergaya Swiss Editorial Index Rail."""
 
 from __future__ import annotations
 
@@ -31,12 +31,23 @@ def render_sidebar() -> str:
     with st.sidebar:
         st.markdown(
             """
-            <div style="padding: 0.25rem 0.2rem 0.75rem 0.2rem;">
-                <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.25rem;">
-                    <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#059669,#0ea5e9);color:#fff;font-weight:800;font-size:0.9rem;box-shadow:0 4px 12px rgba(16,185,129,0.32);">P</span>
-                    <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:-0.02em;">PDRB Analytics</span>
+            <div style="padding: 0.25rem 0.15rem 0.85rem 0.15rem; border-bottom: 1.5px solid currentColor; margin-bottom: 0.75rem;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.14em;text-transform:uppercase;opacity:0.72;">MONOGRAF EKONOMI</span>
+                    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;border-radius:2px;" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="1.5" y="8.5" width="3" height="6" fill="currentColor"/>
+                            <rect x="6.5" y="4.5" width="3" height="10" fill="currentColor"/>
+                            <rect x="11.5" y="1.5" width="3" height="13" fill="var(--ed-accent, #C83E1D)"/>
+                        </svg>
+                    </span>
                 </div>
-                <div style="font-size:0.76rem;opacity:0.72;padding-left:2px;">KBLI 2009 · Subsektor → Sektor → Makro</div>
+                <div style="font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:1.48rem;letter-spacing:-0.025em;line-height:1.06;">
+                    PDRB <em style="font-style:italic;opacity:0.78;">Analytics</em>
+                </div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.01em;opacity:0.70;margin-top:0.35rem;white-space:nowrap;">
+                    KBLI 2009 · Subsektor → Sektor → Makro
+                </div>
             </div>
             """,
             unsafe_allow_html=True,

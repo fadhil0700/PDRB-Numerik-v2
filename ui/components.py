@@ -57,17 +57,20 @@ def render_dataset_switcher(ctx: AppContext, key_prefix: str) -> None:
         with st.popover("Kelola", icon=":material/tune:"):
             # Bagian 1: Pengaturan tampilan global (dipindah dari sidebar)
             st.markdown("**:material/display_settings: Pengaturan tampilan**")
-            st.selectbox(
-                "Tahun fokus",
-                options=tahun_tersedia,
-                key="global_tahun_fokus",
-            )
-            st.selectbox(
-                "Pembulatan satuan angka",
-                options=SATUAN_OPSI_TAMPILAN,
-                key="global_satuan_tampilan",
-                help="Ubah skala tampilan nilai ADHB/ADHK ke Ribu, Juta, Miliar, Triliun, atau Otomatis.",
-            )
+            c_pop1, c_pop2 = st.columns([0.85, 1.15])
+            with c_pop1:
+                st.selectbox(
+                    "Tahun fokus",
+                    options=tahun_tersedia,
+                    key="global_tahun_fokus",
+                )
+            with c_pop2:
+                st.selectbox(
+                    "Pembulatan satuan angka",
+                    options=SATUAN_OPSI_TAMPILAN,
+                    key="global_satuan_tampilan",
+                    help="Ubah skala tampilan nilai ADHB/ADHK ke Ribu, Juta, Miliar, Triliun, atau Otomatis.",
+                )
             st.segmented_control(
                 "Jumlah angka desimal",
                 options=[0, 1, 2, 3],
