@@ -1,7 +1,6 @@
 """
-Komponen Visualisasi Bergaya Swiss Editorial Print & Tufte berbasis Apache ECharts 6.1 (st.echarts_chart).
-- Palet tinta cetak editorial (Signal Vermilion, Carbon Ink / Parchment Cream, Archival Cobalt, Ochre, Forest).
-- Rasio data-tinta tinggi: tanpa garis grid vertikal, sudut batang tegas 2px, sorotan selektif, tooltip kertas matte.
+Komponen Visualisasi Sederhana & Konsisten berbasis Apache ECharts 6.1 (st.echarts_chart).
+- Seluruh grafik menggunakan satu mesin (ECharts) agar selaras dengan tema light/dark dan kartu Liquid Glass.
 - Data dikirim melalui dataset.source (DataFrame -> Arrow) sesuai praktik terbaik Streamlit 1.68.
 - Seluruh grafik dilengkapi parameter alt= yang informatif untuk aksesibilitas.
 """
@@ -21,8 +20,8 @@ _CLEAN_AXIS_CHROME: dict[str, Any] = {
 }
 
 
-def _chart_colors() -> dict[str, Any]:
-    """Kembalikan palet tinta editorial (Light Archival Paper / Dark Carbon Obsidian) sesuai tema aktif."""
+def _chart_colors() -> dict[str, str]:
+    """Kembalikan palet warna teks, garis bantu, dan tooltip yang tajam sesuai tema aktif."""
     is_light = False
     try:
         theme = getattr(st.context, "theme", None)
@@ -32,103 +31,70 @@ def _chart_colors() -> dict[str, Any]:
 
     if is_light:
         return {
-            "axis_label": "#2D2A26",
-            "axis_name": "#5A554C",
-            "legend": "#141311",
-            "data_label": "#141311",
-            "split_line": "rgba(20, 19, 17, 0.13)",
-            "tooltip_bg": "#FAF8F3",
-            "tooltip_border": "#141311",
-            "tooltip_text": "#141311",
-            "tooltip_shadow": "rgba(20, 19, 17, 0.22)",
-            "pointer_shadow": "rgba(20, 19, 17, 0.05)",
-            "primary_bar": "#C83E1D",
-            "secondary_line": "#141311",
-            "secondary_area_top": "rgba(20, 19, 17, 0.10)",
-            "secondary_area_bot": "rgba(20, 19, 17, 0.00)",
-            "marker_ring": "#FAF8F3",
-            "ihi_line": "#B45309",
-            "muted_bar": "#6E685E",
-            "cmp_a_bar": "#C83E1D",
-            "cmp_b_bar": "#1E3A5F",
-            "avg_line": "rgba(200, 62, 29, 0.65)",
-            "q_unggulan": "#1F6B48",
-            "q_potensial": "#1D4ED8",
-            "q_mapan": "#B45309",
-            "q_perhatian": "#C83E1D",
-            "donut_palette": ["#C83E1D", "#1E3A5F", "#B47B1B", "#1F6B48", "#6B4C7A", "#5A554C", "#9C9589"],
+            "axis_label": "#1e293b",
+            "axis_name": "#334155",
+            "legend": "#0f172a",
+            "data_label": "#0f172a",
+            "split_line": "rgba(15, 23, 42, 0.12)",
+            "tooltip_bg": "rgba(255, 255, 255, 0.94)",
+            "tooltip_border": "rgba(15, 118, 110, 0.22)",
+            "tooltip_text": "#0f172a",
+            "tooltip_shadow": "rgba(15, 23, 42, 0.14)",
+            "pointer_shadow": "rgba(15, 118, 110, 0.06)",
         }
 
     return {
-        "axis_label": "#D9D4C9",
-        "axis_name": "#A6A095",
-        "legend": "#F2EFE7",
-        "data_label": "#F2EFE7",
-        "split_line": "rgba(242, 239, 231, 0.13)",
-        "tooltip_bg": "#1D1C19",
-        "tooltip_border": "rgba(242, 239, 231, 0.45)",
-        "tooltip_text": "#F2EFE7",
-        "tooltip_shadow": "rgba(0, 0, 0, 0.50)",
-        "pointer_shadow": "rgba(242, 239, 231, 0.06)",
-        "primary_bar": "#E85A34",
-        "secondary_line": "#F2EFE7",
-        "secondary_area_top": "rgba(242, 239, 231, 0.12)",
-        "secondary_area_bot": "rgba(242, 239, 231, 0.00)",
-        "marker_ring": "#1D1C19",
-        "ihi_line": "#E5B24C",
-        "muted_bar": "#7D776D",
-        "cmp_a_bar": "#E85A34",
-        "cmp_b_bar": "#6E9EF5",
-        "avg_line": "rgba(232, 90, 52, 0.72)",
-        "q_unggulan": "#52B788",
-        "q_potensial": "#6E9EF5",
-        "q_mapan": "#E5B24C",
-        "q_perhatian": "#E85A34",
-        "donut_palette": ["#E85A34", "#6E9EF5", "#E5B24C", "#52B788", "#C084FC", "#A6A095", "#6E6960"],
+        "axis_label": "#e2e8f0",
+        "axis_name": "#cbd5e1",
+        "legend": "#f1f5f9",
+        "data_label": "#f8fafc",
+        "split_line": "rgba(226, 232, 240, 0.16)",
+        "tooltip_bg": "rgba(10, 20, 34, 0.90)",
+        "tooltip_border": "rgba(255, 255, 255, 0.24)",
+        "tooltip_text": "#f8fafc",
+        "tooltip_shadow": "rgba(0, 0, 0, 0.28)",
+        "pointer_shadow": "rgba(255, 255, 255, 0.06)",
     }
 
 
-def _axis_label(c: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
-    """Konfigurasi label sumbu dengan kontras tinggi & tipografi editorial."""
+def _axis_label(c: dict[str, str], **kwargs: Any) -> dict[str, Any]:
+    """Konfigurasi label sumbu dengan kontras tinggi."""
     return {
         "color": c["axis_label"],
-        "fontFamily": "Inter Tight, sans-serif",
         "fontSize": 12,
         "fontWeight": 500,
         **kwargs,
     }
 
 
-def _axis_name_style(c: dict[str, Any]) -> dict[str, Any]:
-    """Konfigurasi gaya nama sumbu bergaya indeks monograf."""
+def _axis_name_style(c: dict[str, str]) -> dict[str, Any]:
+    """Konfigurasi gaya nama sumbu."""
     return {
         "color": c["axis_name"],
-        "fontFamily": "IBM Plex Mono, monospace",
-        "fontSize": 11,
-        "fontWeight": 500,
+        "fontSize": 12,
+        "fontWeight": 600,
     }
 
 
-def _subtle_split_line(c: dict[str, Any]) -> dict[str, Any]:
-    """Konfigurasi garis grid horizontal tipis bergaya tabel cetak."""
+def _subtle_split_line(c: dict[str, str]) -> dict[str, Any]:
+    """Konfigurasi garis grid putus-putus yang halus."""
     return {
         "show": True,
-        "lineStyle": {"type": "solid", "width": 1, "color": c["split_line"]},
+        "lineStyle": {"type": "dashed", "color": c["split_line"]},
     }
 
 
-def _legend_top(c: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
-    """Konfigurasi legenda kiri atas dengan penanda persegi tegas."""
+def _legend_top(c: dict[str, str], **kwargs: Any) -> dict[str, Any]:
+    """Konfigurasi legenda kiri atas agar tidak bertabrakan dengan toolbar hover ECharts."""
     return {
         "left": 0,
         "top": 0,
-        "itemGap": 18,
-        "itemWidth": 11,
-        "itemHeight": 11,
-        "icon": "rect",
+        "itemGap": 16,
+        "itemWidth": 12,
+        "itemHeight": 10,
+        "icon": "roundRect",
         "textStyle": {
             "color": c["legend"],
-            "fontFamily": "Inter Tight, sans-serif",
             "fontSize": 12,
             "fontWeight": 500,
         },
@@ -136,28 +102,24 @@ def _legend_top(c: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
     }
 
 
-def _shadow_pointer(c: dict[str, Any]) -> dict[str, Any]:
-    """Sorotan hover matte halus untuk grafik sumbu."""
+def _shadow_pointer(c: dict[str, str]) -> dict[str, Any]:
+    """Sorotan hover bergaya kaca lembut untuk grafik sumbu."""
     return {
         "type": "shadow",
         "shadowStyle": {"color": c["pointer_shadow"]},
     }
 
 
-def _editorial_tooltip(c: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
-    """Bangun konfigurasi tooltip kertas cetak matte dengan bayangan offset tegas."""
+def _frosted_tooltip(c: dict[str, str], **kwargs: Any) -> dict[str, Any]:
+    """Bangun konfigurasi tooltip frosted glass yang adaptif terhadap tema."""
     return {
         "backgroundColor": c["tooltip_bg"],
         "borderColor": c["tooltip_border"],
         "borderWidth": 1,
-        "textStyle": {
-            "color": c["tooltip_text"],
-            "fontFamily": "Inter Tight, sans-serif",
-            "fontSize": 12,
-        },
+        "textStyle": {"color": c["tooltip_text"], "fontSize": 12},
         "extraCssText": (
-            f"border-radius: 2px; padding: 8px 11px; "
-            f"box-shadow: 4px 4px 0 {c['tooltip_shadow']};"
+            f"backdrop-filter: blur(12px); border-radius: 10px; "
+            f"box-shadow: 0 8px 24px {c['tooltip_shadow']};"
         ),
         **kwargs,
     }
@@ -175,7 +137,7 @@ def render_tren_adhb_adhk(
     adhk_col: str = "adhk",
     height: int = 320,
 ) -> None:
-    """Diagram tren ADHB (batang vermilion tegas) vs ADHK (garis tinta kontras) bergaya Tufte editorial."""
+    """Diagram tren ADHB (batang gradien) vs ADHK (garis halus + area) bergaya Tufte modern."""
     if df.empty:
         st.caption("Belum ada data untuk ditampilkan pada grafik tren.")
         return
@@ -196,6 +158,17 @@ def render_tren_adhb_adhk(
 
     c = _chart_colors()
     fmt_num = f"%,.{desimal}f"
+    adhb_grad = {
+        "type": "linear",
+        "x": 0,
+        "y": 0,
+        "x2": 0,
+        "y2": 1,
+        "colorStops": [
+            {"offset": 0, "color": "#14b8a6"},
+            {"offset": 1, "color": "rgba(15, 118, 110, 0.28)"},
+        ],
+    }
     adhk_area = {
         "type": "linear",
         "x": 0,
@@ -203,8 +176,8 @@ def render_tren_adhb_adhk(
         "x2": 0,
         "y2": 1,
         "colorStops": [
-            {"offset": 0, "color": c["secondary_area_top"]},
-            {"offset": 1, "color": c["secondary_area_bot"]},
+            {"offset": 0, "color": "rgba(56, 189, 248, 0.26)"},
+            {"offset": 1, "color": "rgba(56, 189, 248, 0.01)"},
         ],
     }
 
@@ -212,19 +185,18 @@ def render_tren_adhb_adhk(
         "backgroundColor": "transparent",
         "animationDuration": 420,
         "animationEasing": "cubicOut",
-        "tooltip": _editorial_tooltip(
+        "tooltip": _frosted_tooltip(
             c,
             trigger="axis",
-            axisPointer={"type": "line", "lineStyle": {"color": c["axis_name"], "type": "dashed", "width": 1}},
+            axisPointer={"type": "cross", "lineStyle": {"color": c["split_line"], "type": "dashed"}},
             valueFormatter=fmt_num,
         ),
         "legend": _legend_top(c),
-        "grid": {"left": "3%", "right": "14%", "top": 52, "bottom": 24, "containLabel": True},
+        "grid": {"left": "3%", "right": "4%", "top": 52, "bottom": 24, "containLabel": True},
         "dataset": {"source": plot_df},
         "xAxis": {
             "type": "category",
-            "axisLine": {"show": True, "lineStyle": {"color": c["axis_name"], "width": 1}},
-            "axisTick": {"show": False},
+            **_CLEAN_AXIS_CHROME,
             "axisLabel": _axis_label(c),
         },
         "yAxis": {
@@ -240,31 +212,26 @@ def render_tren_adhb_adhk(
             {
                 "type": "bar",
                 "name": col_b,
-                "barMaxWidth": 34,
-                "itemStyle": {"borderRadius": [2, 2, 0, 0], "color": c["primary_bar"]},
+                "barMaxWidth": 38,
+                "itemStyle": {"borderRadius": [10, 10, 2, 2], "color": adhb_grad},
                 "encode": {"x": "Tahun", "y": col_b},
                 "label": {
                     "show": True,
                     "position": "top",
                     "distance": 6,
                     "color": c["data_label"],
-                    "fontFamily": "IBM Plex Mono, monospace",
-                    "fontSize": 10.5,
-                    "fontWeight": 500,
+                    "fontSize": 11,
+                    "fontWeight": 600,
                 },
             },
             {
                 "type": "line",
                 "name": col_k,
-                "smooth": 0.18,
+                "smooth": 0.32,
                 "symbol": "circle",
-                "symbolSize": 7,
-                "lineStyle": {"width": 2.4, "color": c["secondary_line"]},
-                "itemStyle": {
-                    "color": c["secondary_line"],
-                    "borderColor": c["marker_ring"],
-                    "borderWidth": 2,
-                },
+                "symbolSize": 8,
+                "lineStyle": {"width": 2.8, "color": "#38bdf8"},
+                "itemStyle": {"color": "#38bdf8", "borderColor": "#0f172a", "borderWidth": 1.5},
                 "areaStyle": {"color": adhk_area},
                 "encode": {"x": "Tahun", "y": col_k},
             },
@@ -291,7 +258,7 @@ def render_yoy_dan_ihi(
     key: str,
     height: int = 320,
 ) -> None:
-    """Diagram kombinasi pertumbuhan riil YoY ADHK (batang + garis rata-rata) vs inflasi implisit IHI (garis ochre)."""
+    """Diagram kombinasi pertumbuhan riil YoY ADHK (batang gradien + garis rata-rata) vs inflasi implisit IHI (garis aksen)."""
     s = df.sort_values("tahun").dropna(subset=["yoy_adhk_pct"]).copy()
     if s.empty:
         st.caption("Dibutuhkan minimal 2 tahun berurutan untuk menampilkan grafik pertumbuhan YoY.")
@@ -311,7 +278,7 @@ def render_yoy_dan_ihi(
     plot_df = pd.DataFrame(plot_dict)
 
     val_cols = [col_yoy, col_ihi] if has_ihi else [col_yoy]
-    all_vals = pd.concat([plot_df[col].dropna() for col in val_cols], ignore_index=True)
+    all_vals = pd.concat([plot_df[c].dropna() for c in val_cols], ignore_index=True)
     v_max = float(all_vals.max()) if not all_vals.empty else 5.0
     v_min = float(all_vals.min()) if not all_vals.empty else 0.0
     span = max(abs(v_max - min(0.0, v_min)), 1.0)
@@ -319,38 +286,45 @@ def render_yoy_dan_ihi(
     y_min = round(v_min - max(span * 0.24, 1.0), 1) if v_min < 0 else 0
 
     c = _chart_colors()
+    yoy_grad = {
+        "type": "linear",
+        "x": 0,
+        "y": 0,
+        "x2": 0,
+        "y2": 1,
+        "colorStops": [
+            {"offset": 0, "color": "#2dd4bf"},
+            {"offset": 1, "color": "rgba(15, 118, 110, 0.30)"},
+        ],
+    }
     avg_yoy = round(float(plot_df[col_yoy].mean()), 2)
 
     series: list[dict[str, Any]] = [
         {
             "type": "bar",
             "name": col_yoy,
-            "barMaxWidth": 34,
-            "itemStyle": {"borderRadius": [2, 2, 0, 0], "color": c["primary_bar"]},
+            "barMaxWidth": 36,
+            "itemStyle": {"borderRadius": [10, 10, 2, 2], "color": yoy_grad},
             "encode": {"x": "Tahun", "y": col_yoy},
             "label": {
                 "show": True,
                 "position": "top",
                 "distance": 6,
                 "color": c["data_label"],
-                "fontFamily": "IBM Plex Mono, monospace",
-                "fontSize": 10.5,
-                "fontWeight": 500,
+                "fontSize": 11,
+                "fontWeight": 600,
                 "textBorderWidth": 0,
                 "formatter": f"{{@{col_yoy}}}%",
             },
             "markLine": {
                 "silent": True,
                 "symbol": ["none", "none"],
-                "lineStyle": {"type": "dashed", "color": c["avg_line"], "width": 1.3},
+                "lineStyle": {"type": "dashed", "color": "rgba(45, 212, 191, 0.55)", "width": 1.3},
                 "label": {
-                    "formatter": f"Avg\n{avg_yoy:.2f}%",
+                    "formatter": f"Rata-rata YoY {avg_yoy:.2f}%",
                     "color": c["axis_name"],
-                    "fontFamily": "IBM Plex Mono, monospace",
                     "fontSize": 10,
-                    "lineHeight": 13,
-                    "position": "end",
-                    "distance": 6,
+                    "position": "insideEndTop",
                 },
                 "data": [{"yAxis": avg_yoy}],
             },
@@ -361,23 +335,18 @@ def render_yoy_dan_ihi(
             {
                 "type": "line",
                 "name": col_ihi,
-                "smooth": 0.18,
-                "symbol": "diamond",
+                "smooth": 0.30,
+                "symbol": "circle",
                 "symbolSize": 8,
-                "lineStyle": {"width": 2.4, "color": c["ihi_line"]},
-                "itemStyle": {
-                    "color": c["ihi_line"],
-                    "borderColor": c["marker_ring"],
-                    "borderWidth": 1.5,
-                },
+                "lineStyle": {"width": 2.6, "color": "#f59e0b"},
+                "itemStyle": {"color": "#f59e0b", "borderColor": "#0f172a", "borderWidth": 1.5},
                 "encode": {"x": "Tahun", "y": col_ihi},
                 "label": {
                     "show": True,
                     "position": "bottom",
                     "distance": 6,
-                    "color": c["ihi_line"],
-                    "fontFamily": "IBM Plex Mono, monospace",
-                    "fontSize": 10.5,
+                    "color": "#f59e0b",
+                    "fontSize": 11,
                     "fontWeight": 600,
                     "textBorderWidth": 0,
                     "formatter": f"{{@{col_ihi}}}%",
@@ -389,19 +358,18 @@ def render_yoy_dan_ihi(
         "backgroundColor": "transparent",
         "animationDuration": 420,
         "animationEasing": "cubicOut",
-        "tooltip": _editorial_tooltip(
+        "tooltip": _frosted_tooltip(
             c,
             trigger="axis",
-            axisPointer={"type": "line", "lineStyle": {"color": c["axis_name"], "type": "dashed", "width": 1}},
+            axisPointer={"type": "cross", "lineStyle": {"color": c["split_line"], "type": "dashed"}},
             valueFormatter="%.2f%%",
         ),
         "legend": _legend_top(c),
-        "grid": {"left": "3%", "right": "14%", "top": 52, "bottom": 24, "containLabel": True},
+        "grid": {"left": "3%", "right": "4%", "top": 52, "bottom": 24, "containLabel": True},
         "dataset": {"source": plot_df},
         "xAxis": {
             "type": "category",
-            "axisLine": {"show": True, "lineStyle": {"color": c["axis_name"], "width": 1}},
-            "axisTick": {"show": False},
+            **_CLEAN_AXIS_CHROME,
             "axisLabel": _axis_label(c),
         },
         "yAxis": {
@@ -444,7 +412,7 @@ def render_bar_horizontal(
     is_pct: bool = False,
     max_label_len: int = 34,
 ) -> None:
-    """Diagram batang horizontal editorial (sorot #1 dengan Signal Vermilion, lainnya tinta batu matte)."""
+    """Diagram batang horizontal membulat untuk peringkat sektor atau subsektor."""
     s = df.dropna(subset=[value_col]).copy()
     if s.empty:
         st.caption("Tidak ada nilai yang tersedia untuk grafik ini.")
@@ -466,6 +434,29 @@ def render_bar_horizontal(
     n_items = len(plot_df)
     height = max(250, min(620, 68 + 34 * n_items))
 
+    # Sorot item terbesar (baris terakhir karena ascending=True) dengan gradien cerah; lainnya elegan muted
+    top_grad = {
+        "type": "linear",
+        "x": 0,
+        "y": 0,
+        "x2": 1,
+        "y2": 0,
+        "colorStops": [
+            {"offset": 0, "color": "#0d9488"},
+            {"offset": 1, "color": "#2dd4bf"},
+        ],
+    }
+    mid_grad = {
+        "type": "linear",
+        "x": 0,
+        "y": 0,
+        "x2": 1,
+        "y2": 0,
+        "colorStops": [
+            {"offset": 0, "color": "rgba(56, 189, 248, 0.35)"},
+            {"offset": 1, "color": "rgba(56, 189, 248, 0.78)"},
+        ],
+    }
     bar_data = []
     for idx, row in plot_df.iterrows():
         is_top = idx == n_items - 1
@@ -473,8 +464,8 @@ def render_bar_horizontal(
             {
                 "value": row[value_label],
                 "itemStyle": {
-                    "color": c["primary_bar"] if is_top else c["muted_bar"],
-                    "borderRadius": [0, 2, 2, 0],
+                    "color": top_grad if is_top else mid_grad,
+                    "borderRadius": [4, 10, 10, 4],
                 },
             }
         )
@@ -483,13 +474,13 @@ def render_bar_horizontal(
         "backgroundColor": "transparent",
         "animationDuration": 420,
         "animationEasing": "cubicOut",
-        "tooltip": _editorial_tooltip(
+        "tooltip": _frosted_tooltip(
             c,
             trigger="axis",
             axisPointer=_shadow_pointer(c),
             valueFormatter=fmt_tip,
         ),
-        "grid": {"left": "2%", "right": "14%", "top": 12, "bottom": 16, "containLabel": True},
+        "grid": {"left": "2%", "right": "13%", "top": 12, "bottom": 16, "containLabel": True},
         "xAxis": {
             "type": "value",
             **_CLEAN_AXIS_CHROME,
@@ -499,19 +490,18 @@ def render_bar_horizontal(
         "yAxis": {
             "type": "category",
             "data": plot_df["Kategori"].tolist(),
-            "axisLine": {"show": True, "lineStyle": {"color": c["split_line"], "width": 1}},
-            "axisTick": {"show": False},
+            **_CLEAN_AXIS_CHROME,
             "axisLabel": _axis_label(c),
         },
         "series": [
             {
                 "type": "bar",
                 "name": value_label,
-                "barMaxWidth": 24,
+                "barMaxWidth": 28,
                 "showBackground": True,
                 "backgroundStyle": {
                     "color": c["pointer_shadow"],
-                    "borderRadius": [0, 2, 2, 0],
+                    "borderRadius": [4, 10, 10, 4],
                 },
                 "data": bar_data,
                 "label": {
@@ -519,9 +509,8 @@ def render_bar_horizontal(
                     "position": "right",
                     "distance": 8,
                     "color": c["data_label"],
-                    "fontFamily": "IBM Plex Mono, monospace",
-                    "fontSize": 11.5,
-                    "fontWeight": 500,
+                    "fontSize": 12,
+                    "fontWeight": 600,
                     "textBorderWidth": 0,
                     "formatter": "{c}%" if is_pct else "{c}",
                 },
@@ -542,7 +531,7 @@ def render_donut_pangsa(
     top_n: int = 6,
     height: int = 310,
 ) -> None:
-    """Diagram donat cincin editorial dengan angka dominan serif di pusat dan label langsung."""
+    """Diagram donat cincin bersegmen untuk struktur pangsa subsektor atau kelompok makro."""
     s = df.dropna(subset=[value_col]).copy()
     s = s[s[value_col] > 0].sort_values(value_col, ascending=False)
     if s.empty:
@@ -569,83 +558,67 @@ def render_donut_pangsa(
     top_name = str(plot_df.iloc[0]["Komponen"])
     top_name_short = top_name if len(top_name) <= 18 else top_name[:17] + "…"
     top_pct = float(plot_df.iloc[0]["Pangsa (%)"])
+    palette = ["#14b8a6", "#38bdf8", "#f59e0b", "#a78bfa", "#fb7185", "#34d399", "#94a3b8"]
 
     spec = {
         "backgroundColor": "transparent",
-        "color": c["donut_palette"],
+        "color": palette,
         "animationDuration": 480,
         "animationEasing": "cubicOut",
         "title": {
             "text": f"{top_pct:.1f}%",
             "subtext": top_name_short,
             "left": "center",
-            "top": "33%",
+            "top": "40%",
             "textStyle": {
                 "color": c["data_label"],
-                "fontFamily": "Newsreader, Georgia, serif",
-                "fontSize": 24,
-                "fontWeight": 500,
+                "fontSize": 22,
+                "fontWeight": 700,
             },
             "subtextStyle": {
                 "color": c["axis_name"],
-                "fontFamily": "IBM Plex Mono, monospace",
-                "fontSize": 10,
+                "fontSize": 11,
                 "fontWeight": 500,
             },
-            "itemGap": 3,
+            "itemGap": 4,
         },
-        "tooltip": _editorial_tooltip(
+        "tooltip": _frosted_tooltip(
             c,
             trigger="item",
             formatter="{b}: {c}% ({d}%)",
         ),
-        "legend": {
-            "show": True,
-            "bottom": 0,
-            "left": "center",
-            "itemGap": 12,
-            "itemWidth": 10,
-            "itemHeight": 10,
-            "icon": "rect",
-            "textStyle": {
-                "color": c["legend"],
-                "fontFamily": "Inter Tight, sans-serif",
-                "fontSize": 11.5,
-                "fontWeight": 500,
-            },
-        },
+        "legend": {"show": False},
         "dataset": {"source": plot_df},
         "series": [
             {
                 "type": "pie",
-                "radius": ["42%", "60%"],
-                "center": ["50%", "42%"],
-                "padAngle": 2,
-                "avoidLabelOverlap": True,
+                "radius": ["52%", "74%"],
+                "center": ["50%", "50%"],
+                "padAngle": 3,
                 "itemStyle": {
-                    "borderRadius": 2,
+                    "borderRadius": 8,
                     "borderWidth": 2,
-                    "borderColor": c["marker_ring"],
+                    "borderColor": "transparent",
                 },
                 "emphasis": {
                     "scale": True,
-                    "scaleSize": 5,
+                    "scaleSize": 8,
                 },
                 "encode": {"itemName": "Komponen", "value": "Pangsa (%)"},
                 "label": {
-                    "formatter": "{d}%",
-                    "overflow": "none",
+                    "formatter": "{b}\n{d}%",
+                    "overflow": "truncate",
                     "color": c["data_label"],
-                    "fontFamily": "IBM Plex Mono, monospace",
                     "fontSize": 11,
                     "fontWeight": 600,
+                    "lineHeight": 15,
                     "textBorderWidth": 0,
                 },
                 "labelLine": {
-                    "length": 6,
-                    "length2": 6,
-                    "smooth": False,
-                    "lineStyle": {"color": c["axis_name"], "width": 1},
+                    "length": 12,
+                    "length2": 10,
+                    "smooth": True,
+                    "lineStyle": {"color": c["axis_name"], "width": 1.2},
                 },
             }
         ],
@@ -660,9 +633,9 @@ def render_kuadran_sektor(
     tahun_fokus: int,
     judul_entitas: str,
     key: str,
-    height: int = 430,
+    height: int = 380,
 ) -> dict[str, Any] | None:
-    """Peta kuadran kinerja sektor (Pangsa ADHB % vs Pertumbuhan Riil YoY %) bergaya cetak matte."""
+    """Peta kuadran kinerja sektor (Pangsa ADHB % vs Pertumbuhan Riil YoY %) dengan 4 tipologi."""
     s = sek_df.dropna(subset=["pangsa_adhb_pct", "yoy_adhk_pct"]).copy()
     if s.empty:
         st.caption(
@@ -696,14 +669,14 @@ def render_kuadran_sektor(
         }
     ).reset_index(drop=True)
 
-    c = _chart_colors()
     kuadran_meta = [
-        ("Unggulan", c["q_unggulan"]),
-        ("Potensial", c["q_potensial"]),
-        ("Mapan", c["q_mapan"]),
-        ("Perlu Perhatian", c["q_perhatian"]),
+        ("Unggulan", "#10B981", "rgba(16, 185, 129, 0.55)"),
+        ("Potensial", "#38BDF8", "rgba(56, 189, 248, 0.55)"),
+        ("Mapan", "#F59E0B", "rgba(245, 158, 11, 0.55)"),
+        ("Perlu Perhatian", "#F43F5E", "rgba(244, 63, 94, 0.55)"),
     ]
 
+    c = _chart_colors()
     datasets: list[dict[str, Any]] = [{"source": plot_df}]
     series: list[dict[str, Any]] = []
     kuadran_codes: dict[str, list[str]] = {}
@@ -711,37 +684,34 @@ def render_kuadran_sektor(
     mark_line_spec: dict[str, Any] = {
         "silent": True,
         "symbol": ["none", "none"],
-        "lineStyle": {"type": "dashed", "width": 1.2, "color": c["axis_name"], "opacity": 0.72},
+        "lineStyle": {"type": "dashed", "width": 1.4, "color": c["axis_name"], "opacity": 0.65},
         "label": {
             "color": c["axis_name"],
-            "fontFamily": "IBM Plex Mono, monospace",
-            "fontSize": 10.5,
-            "fontWeight": 500,
+            "fontSize": 11,
+            "fontWeight": 600,
             "textBorderWidth": 0,
         },
         "data": [
             {
                 "xAxis": avg_pangsa,
                 "label": {
-                    "formatter": f"Avg pangsa {avg_pangsa:.2f}%",
-                    "position": "end",
-                    "distance": 6,
+                    "formatter": f"Rata-rata pangsa {avg_pangsa:.2f}%",
+                    "position": "insideEndTop",
+                    "distance": [0, 6],
                 },
             },
             {
                 "yAxis": avg_yoy,
                 "label": {
-                    "formatter": f"Avg YoY\n{avg_yoy:.2f}%",
-                    "position": "end",
-                    "distance": 6,
-                    "lineHeight": 13,
+                    "formatter": f"Rata-rata YoY {avg_yoy:.2f}%",
+                    "position": "insideEndTop",
                 },
             },
         ],
     }
 
     mark_line_attached = False
-    for idx, (q_name, color_hex) in enumerate(kuadran_meta, start=1):
+    for idx, (q_name, color_hex, glow_rgba) in enumerate(kuadran_meta, start=1):
         codes = (
             plot_df.loc[plot_df["Kuadran"] == q_name]
             .sort_values("Pangsa ADHB (%)", ascending=False)["Kode"]
@@ -760,27 +730,28 @@ def render_kuadran_sektor(
             "type": "scatter",
             "name": q_name,
             "datasetIndex": idx,
-            "symbolSize": 13,
+            "symbolSize": 16,
             "encode": {
                 "x": "Pangsa ADHB (%)",
                 "y": "Pertumbuhan YoY (%)",
             },
             "itemStyle": {
                 "color": color_hex,
-                "borderColor": c["marker_ring"],
-                "borderWidth": 2,
+                "shadowBlur": 14,
+                "shadowColor": glow_rgba,
+                "borderColor": "rgba(255, 255, 255, 0.70)",
+                "borderWidth": 1.5,
             },
             "emphasis": {
                 "scale": 1.35,
             },
             "label": {
                 "show": True,
-                "position": "right",
-                "distance": 5,
+                "position": "top",
+                "distance": 7,
                 "formatter": "{@Kode}",
                 "color": c["data_label"],
-                "fontFamily": "IBM Plex Mono, monospace",
-                "fontSize": 10,
+                "fontSize": 11,
                 "fontWeight": 600,
                 "textBorderWidth": 0,
             },
@@ -816,8 +787,7 @@ def render_kuadran_sektor(
         "nameTextStyle": _axis_name_style(c),
         "min": x_min_log if use_log_x else 0,
         "max": 100 if use_log_x else x_max,
-        "axisLine": {"show": True, "lineStyle": {"color": c["axis_name"], "width": 1}},
-        "axisTick": {"show": False},
+        **_CLEAN_AXIS_CHROME,
         "splitLine": {"show": False},
         "axisLabel": _axis_label(c, formatter="{value}%"),
     }
@@ -826,7 +796,7 @@ def render_kuadran_sektor(
         "backgroundColor": "transparent",
         "animationDuration": 450,
         "animationEasing": "cubicOut",
-        "tooltip": _editorial_tooltip(
+        "tooltip": _frosted_tooltip(
             c,
             trigger="item",
             formatter=(
@@ -837,7 +807,7 @@ def render_kuadran_sektor(
             ),
         ),
         "legend": _legend_top(c, icon="circle"),
-        "grid": {"left": "4%", "right": "13%", "top": 56, "bottom": 42, "containLabel": True},
+        "grid": {"left": "4%", "right": "5%", "top": 52, "bottom": 40, "containLabel": True},
         "dataZoom": [
             {"type": "inside", "xAxisIndex": 0},
             {"type": "inside", "yAxisIndex": 0},
@@ -903,10 +873,11 @@ def render_komparasi_riwayat(
     plot_df = merged[["Tahun", label_a, label_b]].reset_index(drop=True)
 
     c = _chart_colors()
+    bar_style = {"borderRadius": [8, 8, 0, 0]}
 
     spec = {
         "backgroundColor": "transparent",
-        "tooltip": _editorial_tooltip(
+        "tooltip": _frosted_tooltip(
             c,
             trigger="axis",
             axisPointer=_shadow_pointer(c),
@@ -917,8 +888,7 @@ def render_komparasi_riwayat(
         "dataset": {"source": plot_df},
         "xAxis": {
             "type": "category",
-            "axisLine": {"show": True, "lineStyle": {"color": c["axis_name"], "width": 1}},
-            "axisTick": {"show": False},
+            **_CLEAN_AXIS_CHROME,
             "axisLabel": _axis_label(c),
         },
         "yAxis": {
@@ -934,17 +904,17 @@ def render_komparasi_riwayat(
             {
                 "type": "bar",
                 "name": label_a,
-                "barMaxWidth": 34,
-                "barGap": "18%",
-                "itemStyle": {"borderRadius": [2, 2, 0, 0], "color": c["cmp_a_bar"]},
+                "barMaxWidth": 36,
+                "barGap": "20%",
+                "itemStyle": bar_style,
                 "encode": {"x": "Tahun", "y": label_a},
             },
             {
                 "type": "bar",
                 "name": label_b,
-                "barMaxWidth": 34,
-                "barGap": "18%",
-                "itemStyle": {"borderRadius": [2, 2, 0, 0], "color": c["cmp_b_bar"]},
+                "barMaxWidth": 36,
+                "barGap": "20%",
+                "itemStyle": bar_style,
                 "encode": {"x": "Tahun", "y": label_b},
             },
         ],
@@ -971,7 +941,7 @@ def render_komparasi_sektor_grouped(
     metrik: str = "adhb",
     key: str = "cmp_sek_grouped",
 ) -> None:
-    """Diagram batang berdampingan (Dataset A Signal Vermilion vs Dataset B Archival Cobalt) per sektor."""
+    """Diagram batang berdampingan (Dataset A vs Dataset B) per sektor."""
     fa = faktor_konversi(satuan_input_a, satuan_tampilan)
     fb = faktor_konversi(satuan_input_b, satuan_tampilan)
     sat_short = SATUAN_SINGKAT.get(satuan_tampilan, satuan_tampilan)
@@ -1009,12 +979,34 @@ def render_komparasi_sektor_grouped(
         return
 
     c = _chart_colors()
+    grad_a = {
+        "type": "linear",
+        "x": 0,
+        "y": 0,
+        "x2": 1,
+        "y2": 0,
+        "colorStops": [
+            {"offset": 0, "color": "rgba(15, 118, 110, 0.55)"},
+            {"offset": 1, "color": "#2dd4bf"},
+        ],
+    }
+    grad_b = {
+        "type": "linear",
+        "x": 0,
+        "y": 0,
+        "x2": 1,
+        "y2": 0,
+        "colorStops": [
+            {"offset": 0, "color": "rgba(37, 99, 235, 0.55)"},
+            {"offset": 1, "color": "#60a5fa"},
+        ],
+    }
 
     spec = {
         "backgroundColor": "transparent",
         "animationDuration": 420,
         "animationEasing": "cubicOut",
-        "tooltip": _editorial_tooltip(
+        "tooltip": _frosted_tooltip(
             c,
             trigger="axis",
             axisPointer=_shadow_pointer(c),
@@ -1034,25 +1026,24 @@ def render_komparasi_sektor_grouped(
         },
         "yAxis": {
             "type": "category",
-            "axisLine": {"show": True, "lineStyle": {"color": c["split_line"], "width": 1}},
-            "axisTick": {"show": False},
+            **_CLEAN_AXIS_CHROME,
             "axisLabel": _axis_label(c),
         },
         "series": [
             {
                 "type": "bar",
                 "name": label_a,
-                "barMaxWidth": 13,
-                "barGap": "18%",
-                "itemStyle": {"borderRadius": [0, 2, 2, 0], "color": c["cmp_a_bar"]},
+                "barMaxWidth": 14,
+                "barGap": "20%",
+                "itemStyle": {"borderRadius": [3, 8, 8, 3], "color": grad_a},
                 "encode": {"x": label_a, "y": "Sektor"},
             },
             {
                 "type": "bar",
                 "name": label_b,
-                "barMaxWidth": 13,
-                "barGap": "18%",
-                "itemStyle": {"borderRadius": [0, 2, 2, 0], "color": c["cmp_b_bar"]},
+                "barMaxWidth": 14,
+                "barGap": "20%",
+                "itemStyle": {"borderRadius": [3, 8, 8, 3], "color": grad_b},
                 "encode": {"x": label_b, "y": "Sektor"},
             },
         ],
