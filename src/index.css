@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --ink-3: #64748B;
+  --adhb: #1E3A8A;
+  --adhb-soft: rgba(30, 58, 138, 0.09);
+  --adhk: #0F766E;
+  --adhk-soft: rgba(15, 118, 110, 0.10);
+  --pos: #059669;
+  --pos-soft: rgba(5, 150, 105, 0.11);
+  --neg: #DC2626;
+  --neg-soft: rgba(220, 38, 38, 0.10);
+  --warn: #D97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --imp: #7C3AED;
+  --imp-soft: rgba(124, 58, 237, 0.11);
+}
+
+[data-theme="dark"] {
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-2: #1E293B;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink: #F8FAFC;
+  --ink-2: #CBD5E1;
+  --ink-3: #94A3B8;
+  --adhb: #60A5FA;
+  --adhb-soft: rgba(96, 165, 250, 0.15);
+  --adhk: #2DD4BF;
+  --adhk-soft: rgba(45, 212, 191, 0.14);
+  --pos: #34D399;
+  --pos-soft: rgba(52, 211, 153, 0.14);
+  --neg: #F87171;
+  --neg-soft: rgba(248, 113, 113, 0.14);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.15);
+  --imp: #A78BFA;
+  --imp-soft: rgba(167, 139, 250, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.input-field {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.input-field:focus-visible {
+  outline: 2px solid var(--adhb);
+  outline-offset: 1px;
+}
+
+.btn-primary {
+  background: #1E3A8A;
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--adhb);
+  outline-offset: 2px;
+}
+
+.katex {
+  color: var(--ink);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+}

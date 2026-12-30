@@ -1,0 +1,77 @@
+export const COLUMN_ALIASES: Record<string, string[]> = {
+  tahun: ['tahun', 'year', 'thn', 'periode'],
+  triwulan: ['triwulan', 'kuartal', 'quarter', 'tw', 'qtr'],
+  kode_kategori: [
+    'kode_kategori',
+    'kode_sektor',
+    'kode',
+    'kategori',
+    'kbli',
+    'code',
+    'kode_sub',
+    'kode_subsektor',
+  ],
+  subsektor: [
+    'subsektor',
+    'nama_subsektor',
+    'subkategori',
+    'lapangan_usaha',
+    'sektor',
+    'nama_sektor',
+    'uraian',
+    'komponen',
+    'industry',
+  ],
+  adhb: [
+    'adhb',
+    'nilai_adhb',
+    'atas_dasar_harga_berlaku',
+    'pdrb_adhb',
+    'adhb_juta',
+    'adhb_miliar',
+    'adhb_triliun',
+    'adhb_ribu',
+    'current_price',
+    'nominal',
+  ],
+  adhk: [
+    'adhk',
+    'nilai_adhk',
+    'adhk_2010',
+    'harga_konstan',
+    'adhk_juta',
+    'adhk_miliar',
+    'adhk_triliun',
+    'adhk_ribu',
+    'constant_price',
+    'riil',
+  ],
+  volume: ['volume', 'kuantum', 'kuantitas', 'produksi', 'qty', 'jumlah_produksi', 'q'],
+  harga_berlaku: ['harga_berlaku', 'harga_produsen', 'harga_t', 'tarif_berlaku', 'harga', 'price', 'p_t'],
+  harga_dasar: ['harga_dasar', 'harga_tahun_dasar', 'harga_2010', 'harga_0', 'p_0', 'base_price'],
+  output: ['output', 'output_adhb', 'nilai_output', 'omzet', 'pendapatan_bruto'],
+  output_adhk: ['output_adhk', 'output_konstan', 'nilai_output_adhk'],
+  konsumsi_antara: ['konsumsi_antara', 'biaya_antara', 'input_antara', 'biaya_produksi', 'ka', 'ka_adhb'],
+  konsumsi_antara_adhk: ['konsumsi_antara_adhk', 'biaya_antara_adhk', 'ka_adhk', 'ka_konstan'],
+  rasio_ntb: ['rasio_ntb', 'rasio_nilai_tambah', 'ntb_ratio', 'ratio_ntb'],
+  indeks_harga: ['indeks_harga', 'ihk', 'ihp', 'ihpb', 'deflator', 'indeks_deflator', 'ihi_input', 'cpi', 'ppi'],
+  indeks_produksi: ['indeks_produksi', 'indeks_volume', 'ekstrapolator', 'ip_indeks', 'index_produksi'],
+  adhk_basis_awal: ['adhk_basis', 'adhk_basis_awal', 'adhk_0', 'nilai_dasar_adhk'],
+  belanja_pegawai: ['belanja_pegawai', 'upah', 'gaji', 'kompensasi_pegawai'],
+  surplus_usaha: ['surplus_usaha', 'laba', 'laba_rugi', 'keuntungan', 'surplus'],
+  penyusutan: ['penyusutan', 'depresiasi', 'depreciation'],
+  pajak_neto: ['pajak_neto', 'pajak_dikurangi_subsidi', 'pajak'],
+  jumlah_tenaga_kerja: ['jumlah_tenaga_kerja', 'tenaga_kerja', 'pekerja', 'jml_tk'],
+  output_per_tk: ['output_per_tk', 'output_per_pekerja', 'produktivitas'],
+  penduduk: ['penduduk', 'jumlah_penduduk', 'populasi', 'population'],
+  status_angka: ['status_angka', 'status', 'keterangan_angka', 'catatan'],
+  tahun_dasar: ['tahun_dasar', 'base_year', 'td'],
+};
+
+export function normalisasiNamaKolom(col: unknown): string {
+  return String(col ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s\-/]+/g, '_')
+    .replace(/[^\w_]/g, '');
+}

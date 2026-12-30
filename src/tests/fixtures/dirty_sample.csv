@@ -1,0 +1,178 @@
+Tahun,Kategori,Subsektor / Lapangan Usaha,ADHB,ADHK,Penduduk
+2021,A,Tanaman Pangan,"2.250.000,00","1.355.421,69",1008900.0
+2022,A,Tanaman Pangan,"2.363.526,00","1.371.686,75",1023100.0
+2023,A,Tanaman Pangan,"2.482.496,44","1.382.660,24",1037000.0
+2024,A,Tanaman Pangan,"2.556.176,94*","1.349.476,40*",1051200.0
+2025,A,  tanaman pangan ,"2.701.303,88**","1.391.310,16**",1065500.0
+2021,A,Tanaman Hortikultura,"720.000,00","421.052,63",1008900.0
+2022,A,Tanaman Hortikultura,"766.810,80","435.789,47",1023100.0
+2023,A,Tanaman Hortikultura,"837.369,66","454.092,63",1037000.0
+2024,A,Tanaman Hortikultura,"888.362,13*","466.807,23*",1051200.0
+2025,A,Tanaman Hortikultura,"942.406,52**","484.545,90**",1065500.0
+2021,A,Peternakan,"980.000,00","604.938,27",1008900.0
+2022,A,Peternakan,"1.033.630,50","622.481,48",1023100.0
+2023,A,Peternakan,"1.100.837,16","643.645,85",1037000.0
+2024,A,Peternakan,"1.166.742,07*","663.598,87*",1051200.0
+2025,A,Peternakan,"1.234.128,43**","687.488,43**",1065500.0
+2021,A,Perikanan,"540.000,00","327.272,73",1008900.0
+2022,A,Perikanan,"564.021,36","334.472,73",1023100.0
+2023,A,Perikanan,"595.468,93","343.837,96",1037000.0
+2024,A,Perikanan,"625.004,19*","352.433,91*",1051200.0
+2025,A,Perikanan,"656.629,41**","363.006,93**",1065500.0
+2021,B,Pertambangan dan Penggalian Lainnya,"48.000,00","33.333,33",1008900.0
+2022,B,Pertambangan dan Penggalian Lainnya,"48.934,80","32.833,33",1023100.0
+2023,B,Pertambangan dan Penggalian Lainnya,"51.411,68","33.555,67",1037000.0
+2024,B,Pertambangan dan Penggalian Lainnya,"53.698,22*","34.193,22*",1051200.0
+2025,B,Pertambangan dan Penggalian Lainnya,"55.538,99**","34.671,93**",1065500.0
+2021,C,Industri Makanan dan Minuman,"10.400.000,00","6.979.865,77",1008900.0
+2022,C,Industri Makanan dan Minuman,"11.289.283,20","7.384.697,99",1023100.0
+2023,C,Industri Makanan dan Minuman,"12.252.981,57","7.842.549,26",1037000.0
+2024,C,Industri Makanan dan Minuman,"13.323.463,31*","8.352.314,96*",1051200.0
+2025,C,Industri Makanan dan Minuman,"14.404.782,26**","8.861.806,18**",1065500.0
+2021,C,Industri Tekstil dan Pakaian Jadi,"6.100.000,00","4.295.774,65",1008900.0
+2022,C,Industri Tekstil dan Pakaian Jadi,"6.358.890,10","4.385.985,92",1023100.0
+2023,C,Industri Tekstil dan Pakaian Jadi,"6.272.358,32","4.245.634,37",1037000.0
+2024,C,Industri Tekstil dan Pakaian Jadi,"6.500.195,47*","4.322.055,78*",1051200.0
+2025,C,Industri Tekstil dan Pakaian Jadi,"6.795.720,35**","4.447.395,40**",1065500.0
+2021,C,Industri Alat Angkutan,"14.800.000,00","10.000.000,00",1008900.0
+2022,C,Industri Alat Angkutan,"16.244.894,40","10.740.000,00",1023100.0
+2023,C,Industri Alat Angkutan,"17.696.538,16","11.470.320,00",1037000.0
+2024,C,Industri Alat Angkutan,"19.132.771,50*","12.170.009,52*",1051200.0
+2025,C,Industri Alat Angkutan,"20.782.131,20**","12.985.400,16**",1065500.0
+2021,C,"Industri Kimia, Farmasi, dan Obat Tradisional","5.200.000,00","3.586.206,90",1008900.0
+2022,C,"Industri Kimia, Farmasi, dan Obat Tradisional","5.585.715,20","3.761.931,03",1023100.0
+2023,C,"Industri Kimia, Farmasi, dan Obat Tradisional","5.953.947,89","3.927.456,00",1037000.0
+2024,C,"Industri Kimia, Farmasi, dan Obat Tradisional","6.388.824,24*","4.131.683,71*",1051200.0
+2025,C,"Industri Kimia, Farmasi, dan Obat Tradisional","6.874.783,77**","4.363.058,00**",1065500.0
+2021,C,"Industri Karet, Barang dari Karet, dan Plastik","4.100.000,00","2.847.222,22",1008900.0
+2022,C,"Industri Karet, Barang dari Karet, dan Plastik","4.370.460,60","2.966.805,56",1023100.0
+2023,C,"Industri Karet, Barang dari Karet, dan Plastik","4.636.341,94","3.079.544,17",1037000.0
+2024,C,"Industri Karet, Barang dari Karet, dan Plastik","4.946.480,76*","3.224.282,74*",1051200.0
+2025,C,"Industri Karet, Barang dari Karet, dan Plastik","5.282.257,77**","3.382.272,60**",1065500.0
+2021,D,Ketenagalistrikan,"390.000,00","240.740,74",1008900.0
+2022,D,Ketenagalistrikan,"407.309,76","248.444,44",1023100.0
+2023,D,Ketenagalistrikan,"426.614,61","257.388,44",1037000.0
+2024,D,Ketenagalistrikan,"448.977,75*","268.198,76*",1051200.0
+2025,D,Ketenagalistrikan,"473.873,57**","280.267,70**",1065500.0
+2021,D,Pengadaan Gas dan Produksi Es,"115.000,00","69.696,97",1008900.0
+2022,D,Pengadaan Gas dan Produksi Es,"118.943,12","70.951,52",1023100.0
+2023,D,Pengadaan Gas dan Produksi Es,"123.502,92","72.654,35",1037000.0
+2024,D,Pengadaan Gas dan Produksi Es,"128.484,54*","74.688,67*",1051200.0
+2025,D,Pengadaan Gas dan Produksi Es,"134.057,17**","77.004,02**",1065500.0
+2021,E,Pengadaan Air Bersih,"19.000,00","11.445,78",1008900.0
+2022,E,Pengadaan Air Bersih,"19.670,02","11.720,48",1023100.0
+2023,E,Pengadaan Air Bersih,"20.422,98","12.048,66",1037000.0
+2024,E,Pengadaan Air Bersih,"21.308,77*","12.422,16*",1051200.0
+2025,E,Pengadaan Air Bersih,"22.254,09**","12.832,10**",1065500.0
+2021,E,"Pengelolaan Sampah, Limbah dan Daur Ulang","8.200,00","4.880,95",1008900.0
+2022,E,"Pengelolaan Sampah, Limbah dan Daur Ulang","8.697,53","5.100,60",1023100.0
+2023,E,"Pengelolaan Sampah, Limbah dan Daur Ulang","9.154,43","5.294,42",1037000.0
+2024,E,"Pengelolaan Sampah, Limbah dan Daur Ulang","9.747,05*","5.553,84*",1051200.0
+2025,E,"Pengelolaan Sampah, Limbah dan Daur Ulang","10.397,45**","5.842,64**",1065500.0
+2021,F,Konstruksi Gedung,"2.380.000,00","1.451.219,51",1008900.0
+2022,F,Konstruksi Gedung,"2.527.222,04","1.483.146,34",1023100.0
+2023,F,Konstruksi Gedung,"2.715.060,35","1.540.989,05",1037000.0
+2024,F,Konstruksi Gedung,"2.913.889,64*","1.608.792,57*",1051200.0
+2025,F,Konstruksi Gedung,"3.127.046,50**","1.686.014,61**",1065500.0
+2021,F,Konstruksi Bangunan Sipil,"2.960.000,00","1.793.939,39",1008900.0
+2022,F,Konstruksi Bangunan Sipil,"3.124.499,04","1.819.054,55",1023100.0
+2023,F,Konstruksi Bangunan Sipil,"3.340.564,40","1.877.264,29",1037000.0
+2024,F,Konstruksi Bangunan Sipil,"3.609.379,61*","1.969.250,24*",1051200.0
+2025,F,Konstruksi Bangunan Sipil,"3.895.693,65**","2.073.620,50**",1065500.0
+2021,G,"Perdagangan Mobil, Sepeda Motor dan Reparasinya","1.920.000,00","1.315.068,49",1008900.0
+2022,G,"Perdagangan Mobil, Sepeda Motor dan Reparasinya","2.044.469,76","1.375.561,64",1023100.0
+2023,G,"Perdagangan Mobil, Sepeda Motor dan Reparasinya","2.170.936,57","1.429.208,55",1037000.0
+2024,G,"Perdagangan Mobil, Sepeda Motor dan Reparasinya","2.309.572,58*","1.490.664,52*",1051200.0
+2025,G,"Perdagangan Mobil, Sepeda Motor dan Reparasinya","2.461.648,70**","1.560.725,75**",1065500.0
+2021,G,"Perdagangan Besar dan Eceran, Bukan Mobil dan Sepeda Motor","6.140.000,00","4.205.479,45",1008900.0
+2022,G,"Perdagangan Besar dan Eceran, Bukan Mobil dan Sepeda Motor","6.456.455,60","4.356.876,71",1023100.0
+2023,G,"Perdagangan Besar dan Eceran, Bukan Mobil dan Sepeda Motor","6.822.917,56","4.500.653,64",1037000.0
+2024,G,"Perdagangan Besar dan Eceran, Bukan Mobil dan Sepeda Motor","7.251.812,98*","4.685.180,44*",1051200.0
+2025,G,"Perdagangan Besar dan Eceran, Bukan Mobil dan Sepeda Motor","7.714.739,72**","4.891.328,38**",1065500.0
+2021,H,Angkutan Darat,"1.110.000,00","668.674,70",1008900.0
+2022,H,Angkutan Darat,"1.235.403,36","710.132,53",1023100.0
+2023,H,Angkutan Darat,"1.457.993,40","783.986,31",1037000.0
+2024,H,Angkutan Darat,"1.616.109,86*","840.433,33*",1051200.0
+2025,H,Angkutan Darat,"1.764.119,67**","895.901,93**",1065500.0
+2021,H,"Pergudangan dan Jasa Penunjang Angkutan, Pos dan Kurir","615.000,00","375.000,00",1008900.0
+2022,H,"Pergudangan dan Jasa Penunjang Angkutan, Pos dan Kurir","670.945,32","393.000,00",1023100.0
+2023,H,"Pergudangan dan Jasa Penunjang Angkutan, Pos dan Kurir","772.261,42","428.763,00",1037000.0
+2024,H,"Pergudangan dan Jasa Penunjang Angkutan, Pos dan Kurir","859.818,87*","463.921,57*",1051200.0
+2025,H,"Pergudangan dan Jasa Penunjang Angkutan, Pos dan Kurir","948.154,94**","500.571,37**",1065500.0
+2021,I,Penyediaan Akomodasi,"265.000,00","193.430,66",1008900.0
+2022,I,Penyediaan Akomodasi,"292.897,08","207.164,23",1023100.0
+2023,I,Penyediaan Akomodasi,"328.323,57","224.151,70",1037000.0
+2024,I,Penyediaan Akomodasi,"358.069,68*","238.497,41*",1051200.0
+2025,I,Penyediaan Akomodasi,"387.524,49**","252.807,25**",1065500.0
+2021,I,Penyediaan Makan dan Minum,"515.000,00","370.503,60",1008900.0
+2022,I,Penyediaan Makan dan Minum,"563.940,45","391.992,81",1023100.0
+2023,I,Penyediaan Makan dan Minum,"621.663,14","416.296,36",1037000.0
+2024,I,Penyediaan Makan dan Minum,"679.947,17*","443.355,62*",1051200.0
+2025,I,Penyediaan Makan dan Minum,"738.685,08**","471.287,03**",1065500.0
+2021,J,Telekomunikasi,"940.000,00","984.293,19",1008900.0
+2022,J,Telekomunikasi,"956.551,52","1.031.539,27",1023100.0
+2023,J,Telekomunikasi,"1.021.015,44","1.109.936,25",1037000.0
+2024,,Telekomunikasi,"1.099.215,01*","1.200.951,02*",1051200.0
+2025,J,Telekomunikasi,"1.187.877,70**","1.303.031,86**",1065500.0
+2021,J,"Pemrograman, Konsultasi Komputer dan Teknologi Informasi","355.000,00","362.244,90",1008900.0
+2022,J,"Pemrograman, Konsultasi Komputer dan Teknologi Informasi","390.761,28","395.571,43",1023100.0
+2023,J,"Pemrograman, Konsultasi Komputer dan Teknologi Informasi","441.239,82","442.248,86",1037000.0
+2024,,"Pemrograman, Konsultasi Komputer dan Teknologi Informasi","501.855,14*","497.529,96*",1051200.0
+2025,J,"Pemrograman, Konsultasi Komputer dan Teknologi Informasi","572.767,27**","562.208,86**",1065500.0
+2021,K,Jasa Perantara Keuangan,"1.290.000,00","796.296,30",1008900.0
+2022,K,Jasa Perantara Keuangan,"1.397.905,92","793.111,11",1023100.0
+2023,K,Jasa Perantara Keuangan,"1.467.225,28","815.318,22",1037000.0
+2024,K,Jasa Perantara Keuangan,"1.556.401,76*","848.746,27*",1051200.0
+2025,K,Jasa Perantara Keuangan,"1.657.300,18**","887.788,60**",1065500.0
+2021,K,Asuransi dan Dana Pensiun,"535.000,00","332.298,14",1008900.0
+2022,K,Asuransi dan Dana Pensiun,"574.988,04","336.285,71",1023100.0
+2023,K,Asuransi dan Dana Pensiun,"603.506,30","345.029,14",1037000.0
+2024,K,Asuransi dan Dana Pensiun,"637.121,60*","357.105,16*",1051200.0
+2025,K,Asuransi dan Dana Pensiun,"673.897,53**","370.675,16**",1065500.0
+2021,L,Persewaan Bangunan Tempat Tinggal,"960.000,00","695.652,17",1008900.0
+2022,L,Persewaan Bangunan Tempat Tinggal,"1.022.970,24","733.217,39",1023100.0
+2023,L,Persewaan Bangunan Tempat Tinggal,"1.089.929,78","775.010,78",1037000.0
+2024,L,Persewaan Bangunan Tempat Tinggal,"1.159.262,39*","814.536,33*",1051200.0
+2025,L,Persewaan Bangunan Tempat Tinggal,"1.231.875,11**","854.448,61**",1065500.0
+2021,"M,N","Jasa Profesional, Ilmiah dan Teknis","345.000,00","219.745,22",1008900.0
+2022,"M,N","Jasa Profesional, Ilmiah dan Teknis","381.959,16","240.401,27",1023100.0
+2023,"M,N","Jasa Profesional, Ilmiah dan Teknis","421.847,92","255.786,96",1037000.0
+2024,"M,N","Jasa Profesional, Ilmiah dan Teknis","457.458,63*","270.878,39*",1051200.0
+2025,"M,N","Jasa Profesional, Ilmiah dan Teknis","496.023,31**","287.672,85**",1065500.0
+2021,O,"Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib","855.000,00","488.571,43",1008900.0
+2022,O,"Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib","839.637,36","480.754,29",1023100.0
+2023,O,"Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib","862.455,34","488.446,35",1037000.0
+2024,O,"Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib","899.903,16*","502.122,85*",1051200.0
+2025,O,"Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib","937.159,15**","514.675,92**",1065500.0
+2021,P,Jasa Pendidikan Pemerintah,"980.000,00","616.352,20",1008900.0
+2022,P,Jasa Pendidikan Pemerintah,"1.013.602,24","627.446,54",1023100.0
+2023,P,Jasa Pendidikan Pemerintah,"1.072.109,39","651.289,51",1037000.0
+2024,P,Jasa Pendidikan Pemerintah,"1.128.515,21*","673.433,35*",1051200.0
+2025,P,Jasa Pendidikan Pemerintah,"1.189.017,16**","697.676,95**",1065500.0
+2021,P,Jasa Pendidikan Swasta,"735.000,00","465.189,87",1008900.0
+2022,P,Jasa Pendidikan Swasta,"767.683,98","477.284,81",1023100.0
+2023,P,Jasa Pendidikan Swasta,"819.076,58","498.762,63",1037000.0
+2024,P,Jasa Pendidikan Swasta,"870.547,36*","519.710,66*",1051200.0
+2025,P,Jasa Pendidikan Swasta,"926.119,62**","542.577,93**",1065500.0
+2021,Q,Jasa Kesehatan Pemerintah,"195.000,00","129.139,07",1008900.0
+2022,Q,Jasa Kesehatan Pemerintah,"206.034,66","134.562,91",1023100.0
+2023,Q,Jasa Kesehatan Pemerintah,"222.182,01","141.156,50",1037000.0
+2024,Q,Jasa Kesehatan Pemerintah,"237.282,83*","147.649,70*",1051200.0
+2025,Q,Jasa Kesehatan Pemerintah,"253.397,18**","154.736,88**",1065500.0
+2021,Q,Jasa Kesehatan Swasta dan Kegiatan Sosial,"168.000,00","111.258,28",1008900.0
+2022,Q,Jasa Kesehatan Swasta dan Kegiatan Sosial,"179.728,08","117.266,23",1023100.0
+2023,Q,Jasa Kesehatan Swasta dan Kegiatan Sosial,"195.851,67","124.184,93",1037000.0
+2024,Q,Jasa Kesehatan Swasta dan Kegiatan Sosial,"211.369,38*","131.139,29*",1051200.0
+2025,Q,Jasa Kesehatan Swasta dan Kegiatan Sosial,"228.101,39**","138.745,37**",1065500.0
+2021,"R,S,T,U","Kesenian, Hiburan dan Rekreasi","620.000,00","421.768,71",1008900.0
+2022,"R,S,T,U","Kesenian, Hiburan dan Rekreasi","709.795,84","471.537,41",1023100.0
+2023,"R,S,T,U","Kesenian, Hiburan dan Rekreasi","795.578,93","511.146,56",1037000.0
+2024,"R,S,T,U","Kesenian, Hiburan dan Rekreasi","873.329,26*","547.949,11*",1051200.0
+2025,"R,S,T,U","Kesenian, Hiburan dan Rekreasi","951.369,97**","585.209,65**",1065500.0
+2021,"R,S,T,U",Kegiatan Jasa Lainnya & Reparasi Barang Pribadi,"910.000,00","619.047,62",1008900.0
+2022,"R,S,T,U",Kegiatan Jasa Lainnya & Reparasi Barang Pribadi,"1.000.545,91","667.952,38",1023100.0
+2023,"R,S,T,U",Kegiatan Jasa Lainnya & Reparasi Barang Pribadi,"1.091.303,43","708.697,48",1037000.0
+2024,"R,S,T,U",Kegiatan Jasa Lainnya & Reparasi Barang Pribadi,"1.176.617,17*","748.384,53*",1051200.0
+2025,"R,S,T,U",Kegiatan Jasa Lainnya & Reparasi Barang Pribadi,"1.263.717,43**","788.797,30**",1065500.0
+2025,,TOTAL PDRB,"92.976.500,61**","57.397.404,91**",1065500.0
+2025,,Catatan: * sementara ** sangat sementara,-,..,

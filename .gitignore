@@ -5,3 +5,8 @@ __pycache__/
 .streamlit/secrets.toml
 data/*.db
 buka_link_publik.bat
+node_modules/
+dist/
+coverage/
+.vercel/
+*.tsbuildinfo
