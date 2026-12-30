@@ -7,7 +7,16 @@ import {
   Save,
   ShieldCheck,
   FileDown,
+  Globe,
+  Search,
 } from 'lucide-react';
+import {
+  ambilDataBpsVar,
+  ambilDataWorldBank,
+  ambilDariUrlPublik,
+  cariVariabelBps,
+  type BpsVarItem,
+} from '../../services/externalFetcher';
 import {
   analyzeUploadedFile,
   buatTemplateCsv,
@@ -29,7 +38,18 @@ type AnalysisResult = Awaited<ReturnType<typeof analyzeUploadedFile>>;
 
 export function IngestionWizardPage() {
   const store = useWorkspaceStore();
-  const [subTab, setSubTab] = useState<'wizard' | 'kalkulator'>('wizard');
+  const [subTab, setSubTab] = useState<'wizard' | 'kalkulator' | 'eksternal'>('wizard');
+
+  // External data state (opt-in)
+  const [extSource, setExtSource] = useState<'wb' | 'bps' | 'url'>('wb');
+  const [wbCountry, setWbCountry] = useState('IDN');
+  const [wbStart, setWbStart] = useState(2019);
+  const [wbEnd, setWbEnd] = useState(2024);
+  const [bpsKey, setBpsKey] = useState('');
+  const [bpsDomain, setBpsDomain] = useState('3214');
+  const [bpsKeyword, setBpsKeyword] = useState('PDRB');
+  const [bpsVars, setBpsVars] = useState<BpsVarItem[]>([]);
+  const [pubUrl, setPubUrl] = useState('');
 
   // Wizard state
   const [fileName, setFileName] = useState('');
@@ -158,7 +178,7 @@ export function IngestionWizardPage() {
         </span>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setSubTab('wizard')}
@@ -167,6 +187,15 @@ export function IngestionWizardPage() {
           }`}
         >
           <Upload className="w-3.5 h-3.5" /> Unggah &amp; Audit File (.xlsx / .csv)
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubTab('eksternal')}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 ${
+            subTab === 'eksternal' ? 'btn-primary' : 'btn-secondary'
+          }`}
+        >
+          <Globe className="w-3.5 h-3.5" /> Ambil Data Luar (World Bank · BPS · URL)
         </button>
         <button
           type="button"
@@ -398,6 +427,213 @@ export function IngestionWizardPage() {
               )}
             </div>
           </div>
+        </div>
+      )}
+
+      {subTab === 'eksternal' && (
+        <div className="card p-5 space-y-4">
+          <div className="rounded-xl p-3 bg-[var(--surface-2)] text-xs text-[var(--ink-2)] flex items-start gap-2">
+            <ShieldCheck className="w-4 h-4 text-[var(--pos)] shrink-0 mt-0.5" />
+            <span>
+              <strong>Mode Opt-In Data Publik:</strong> Hanya mengirim permintaan baca (GET) ke API publik saat Anda menekan tombol. File lokal yang Anda unggah di perangkat <strong>tidak pernah dikirim ke mana pun</strong>.
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ['wb', '1. World Bank Open Data (Gratis, Tanpa API Key)'],
+                ['bps', '2. BPS WebAPI Resmi (Cari & Tarik Variabel)'],
+                ['url', '3. Tautan URL Publik (CSV / Excel)'],
+              ] as const
+            ).map(([id, lbl]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setExtSource(id);
+                  setErrorMsg('');
+                  setCommitMsg('');
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
+                  extSource === id ? 'btn-primary' : 'btn-secondary'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+
+          {extSource === 'wb' && (
+            <div className="space-y-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label className="space-y-1">
+                  <span className="text-[var(--ink-3)]">Kode Negara ISO-3 (mis. IDN, MYS, SGP)</span>
+                  <input value={wbCountry} onChange={(e) => setWbCountry(e.target.value)} className="input-field w-full font-num uppercase" />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-[var(--ink-3)]">Tahun Mulai</span>
+                  <input type="number" value={wbStart} onChange={(e) => setWbStart(Number(e.target.value))} className="input-field w-full font-num" />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-[var(--ink-3)]">Tahun Akhir</span>
+                  <input type="number" value={wbEnd} onChange={(e) => setWbEnd(Number(e.target.value))} className="input-field w-full font-num" />
+                </label>
+              </div>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  setErrorMsg('');
+                  setCommitMsg('');
+                  try {
+                    const res = await ambilDataWorldBank(wbCountry, wbStart, wbEnd);
+                    const c = await commitPdrbBatch({
+                      wilayah: { kode_bps: res.kodeBps, nama_wilayah: res.wilayah, tingkat: 'NASIONAL', is_sintetis: false },
+                      rows: res.clean,
+                      sumber: res.sumber,
+                      catatanSnapshot: res.catatan,
+                    });
+                    store.setWilayahId(c.wilayahId);
+                    const yrs = Array.from(new Set(res.clean.map((r) => r.tahun))).sort((a, b) => a - b);
+                    if (yrs.length > 0) store.setTahun(yrs[yrs.length - 1]!);
+                    store.bumpDataVersion();
+                    setCommitMsg(`Berhasil menarik ${res.clean.length} baris dari World Bank (${wbCountry.toUpperCase()}) ke IndexedDB lokal.`);
+                  } catch (err) {
+                    setErrorMsg(err instanceof Error ? err.message : String(err));
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+                className="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5 disabled:opacity-50"
+              >
+                <Globe className="w-3.5 h-3.5" /> {busy ? 'Mengambil dari World Bank...' : 'Tarik Data World Bank ke Lokal'}
+              </button>
+            </div>
+          )}
+
+          {extSource === 'bps' && (
+            <div className="space-y-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label className="space-y-1">
+                  <span className="text-[var(--ink-3)]">API Key BPS WebAPI (disimpan hanya di RAM)</span>
+                  <input type="password" value={bpsKey} onChange={(e) => setBpsKey(e.target.value)} placeholder="Masukkan API Key BPS..." className="input-field w-full font-num" />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-[var(--ink-3)]">Kode Domain BPS (0000 / 3200 / 3214)</span>
+                  <input value={bpsDomain} onChange={(e) => setBpsDomain(e.target.value)} className="input-field w-full font-num" />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-[var(--ink-3)]">Kata Kunci Tabel</span>
+                  <input value={bpsKeyword} onChange={(e) => setBpsKeyword(e.target.value)} className="input-field w-full" />
+                </label>
+              </div>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  setErrorMsg('');
+                  try {
+                    const list = await cariVariabelBps(bpsKey, bpsDomain, bpsKeyword);
+                    setBpsVars(list);
+                    if (list.length === 0) setErrorMsg('Tidak ditemukan variabel yang cocok pada domain tersebut.');
+                  } catch (err) {
+                    setErrorMsg(err instanceof Error ? err.message : String(err));
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+                className="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5 disabled:opacity-50"
+              >
+                <Search className="w-3.5 h-3.5" /> {busy ? 'Mencari di BPS WebAPI...' : 'Cari Variabel BPS'}
+              </button>
+
+              {bpsVars.length > 0 && (
+                <div className="max-h-72 overflow-y-auto space-y-2 pt-2 border-t border-[var(--border)]">
+                  {bpsVars.slice(0, 25).map((v) => (
+                    <div key={v.var_id} className="p-3 rounded-xl bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-[var(--ink)]">{v.title}</div>
+                        <div className="text-[11px] text-[var(--ink-3)] font-num">
+                          var_id: {v.var_id} · {v.unit || '—'} · update: {v.last_update || '—'}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          setBusy(true);
+                          setErrorMsg('');
+                          setCommitMsg('');
+                          try {
+                            const res = await ambilDataBpsVar(bpsKey, bpsDomain, v.var_id);
+                            const c = await commitPdrbBatch({
+                              wilayah: { kode_bps: res.kodeBps, nama_wilayah: res.wilayah, tingkat: 'KABUPATEN', is_sintetis: false },
+                              rows: res.clean,
+                              sumber: res.sumber,
+                              catatanSnapshot: res.catatan,
+                            });
+                            store.setWilayahId(c.wilayahId);
+                            const yrs = Array.from(new Set(res.clean.map((r) => r.tahun))).sort((a, b) => a - b);
+                            if (yrs.length > 0) store.setTahun(yrs[yrs.length - 1]!);
+                            store.bumpDataVersion();
+                            setCommitMsg(`Berhasil menarik ${res.clean.length} baris dari BPS (${v.title}). ${res.catatan}`);
+                          } catch (err) {
+                            setErrorMsg(err instanceof Error ? err.message : String(err));
+                          } finally {
+                            setBusy(false);
+                          }
+                        }}
+                        className="btn-secondary px-3 py-1.5 text-xs font-semibold shrink-0"
+                      >
+                        Tarik Data
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {extSource === 'url' && (
+            <div className="space-y-3 text-xs">
+              <label className="space-y-1 block">
+                <span className="text-[var(--ink-3)]">Tautan Langsung File Publik (.csv / .xlsx — mis. Satu Data / GitHub Raw)</span>
+                <input
+                  value={pubUrl}
+                  onChange={(e) => setPubUrl(e.target.value)}
+                  placeholder="https://raw.githubusercontent.com/.../data_pdrb.csv"
+                  className="input-field w-full font-num"
+                />
+              </label>
+              <button
+                type="button"
+                disabled={busy || !pubUrl.trim()}
+                onClick={async () => {
+                  setBusy(true);
+                  setErrorMsg('');
+                  setCommitMsg('');
+                  try {
+                    const { analysis: a, fileName: fn } = await ambilDariUrlPublik(pubUrl);
+                    setFileName(fn);
+                    setAnalysis(a);
+                    setWilayahNama(a.wilayahAuto);
+                    setSatuan(a.satuan);
+                    setSubTab('wizard');
+                  } catch (err) {
+                    setErrorMsg(err instanceof Error ? err.message : String(err));
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+                className="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5 disabled:opacity-50"
+              >
+                <Globe className="w-3.5 h-3.5" /> {busy ? 'Mengunduh & Menganalisis...' : 'Unduh & Audit di Wizard'}
+              </button>
+            </div>
+          )}
         </div>
       )}
 
